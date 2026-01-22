@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #fce4ec; /* Light pink background */
+  font-family: "Arial", sans-serif;
+  text-align: center;
+  color: #880e4f;
+}
+
+.container {
+  max-width: 600px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+/* The Heart Shape */
+.heart {
+  background-color: #e91e63;
+  display: inline-block;
+  height: 50px;
+  margin: 0 10px;
+  position: relative;
+  top: 0;
+  transform: rotate(-45deg);
+  width: 50px;
+  cursor: pointer;
+  animation: heartbeat 1.2s infinite; /* Animation magic */
+}
+
+.heart:before,
+.heart:after {
+  content: "";
+  background-color: #e91e63;
+  border-radius: 50%;
+  height: 50px;
+  position: absolute;
+  width: 50px;
+}
+
+.heart:before {
+  top: -25px;
+  left: 0;
+}
+
+.heart:after {
+  left: 25px;
+  top: 0;
+}
+
+/* Heartbeat Animation */
+@keyframes heartbeat {
+  0% {
+    transform: scale(1) rotate(-45deg);
+  }
+  10% {
+    transform: scale(1.1) rotate(-45deg);
+  }
+  20% {
+    transform: scale(1) rotate(-45deg);
+  }
+  30% {
+    transform: scale(1.1) rotate(-45deg);
+  }
+  50% {
+    transform: scale(1) rotate(-45deg);
+  }
+  100% {
+    transform: scale(1) rotate(-45deg);
+  }
+}
+
+.instruction {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 20px;
+}
+
+/* Hidden Message Styling */
+.hidden-message {
+  display: none; /* Hidden by default */
+  margin-top: 30px;
+  padding: 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 1s ease-in;
+}
+
+.hidden-message p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
